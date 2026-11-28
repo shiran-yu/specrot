@@ -139,7 +139,8 @@ and only series with a member RFC), from [`docs/data/graph.json`](docs/data/grap
 with a lineage graph and section lookup, paste-and-scan, the 26-project table with links to the exact lines on
 GitHub, and a Cypher console. A scan is written into the tab's graph as
 `(:Paste)-[:HAS_FILE]->(:File)-[:CITES]->(:RFC)` and one query walks it from your file through each stale RFC's
-OBSOLETES chain to the RFC and section in force ([`#scan`](https://shiran-yu.github.io/specrot/#scan); the
+OBSOLETES chain to the RFC in force, through CONTINUES_AS to where the cited section lives now, and out to the
+scanned projects that cite the same RFC ([`#scan`](https://shiran-yu.github.io/specrot/#scan); the
 Cypher tab's "Your last scan" example runs the same walk).
 
 Then:
