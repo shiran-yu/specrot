@@ -4,7 +4,8 @@ Find the obsolete RFCs your code still cites. specrot puts every IETF RFC and ho
 Relate graph file, so a developer, a CI job or a coding agent can ask "is this still the spec, and
 if not, what replaced it?"
 
-**Try it:** [live explorer](https://shiran-yu.github.io/specrot/) (Relate WASM in the browser, no install) ·
+**Try it:** [live explorer](https://shiran-yu.github.io/specrot/) (Relate WASM in the browser, no install;
+[paste your own code](https://shiran-yu.github.io/specrot/#scan) and it is written into the graph and walked) ·
 `git clone https://github.com/shiran-yu/specrot && cd specrot && uv run specrot check 2616` (the graph ships
 in the repo) · **Evidence:** 1,603 of 8,034 RFC citations in 26 major codebases point at obsolete RFCs
 ([below](#use-case), method in [EVIDENCE.md](EVIDENCE.md)).
