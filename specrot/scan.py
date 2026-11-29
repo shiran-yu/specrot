@@ -23,6 +23,9 @@ ROLE = re.compile(r":rfc:`(?:[^`<]*<)?0*(\d{1,5})(?:#(?:section|appendix)-([A-Z]
 SECTION_OF = re.compile(r"(?i)(?:section|§)[ \t]*(\d+(?:\.\d+)*),?[ \t]+of[ \t]+\[?(rfc)[ \t_-]{0,2}\d")
 SKIP_DIRS = {".git", "node_modules", "vendor", "third_party", "dist", "build", ".venv", "venv", "__pycache__",
              "target", ".tox", ".mypy_cache"}
+# Lockfiles name packages (pem-rfc7468), not specifications.
+LOCK_FILES = {"Cargo.lock", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock",
+              "go.sum", "Gemfile.lock", "composer.lock", "Pipfile.lock"}
 # Changelogs cite the RFCs a project used to follow; that history is not rot.
 HISTORY_FILES = re.compile(r"(?i)^(changelog|changes|history|news|releases?)([._-].*)?$")
 # Media types and module names that contain "rfc822" but cite nothing.
@@ -78,7 +81,8 @@ def _files(root: Path, include_history: bool = False, skipped: list | None = Non
         files = [p for p in root.rglob("*") if p.is_file()]
     keep = [p for p in files
             if p.is_file() and not (set(p.relative_to(root).parts[:-1]) & SKIP_DIRS)
-            and (include_history or not HISTORY_FILES.match(p.name)) and p.name != ".specrot-ignore"]
+            and (include_history or not HISTORY_FILES.match(p.name)) and p.name != ".specrot-ignore"
+            and p.name not in LOCK_FILES]
     big = [p for p in keep if p.stat().st_size > max_bytes]
     if skipped is not None:
         skipped += [str(p.relative_to(root)) for p in big]  # reported, so a scan never looks complete when it is not

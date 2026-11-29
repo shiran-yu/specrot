@@ -46,10 +46,10 @@ RFC 9651 in the Priority parser comments, qualified after an automated Copilot r
 were generated with `specrot fix` and reviewed line by line before opening.
 
 **On Relate itself.** `specrot scan` on [relatedb/relate](https://github.com/relatedb/relate) at commit
-`c3949f4` (2026-11-29): 153 RFC citations of 15 RFCs (82 more in tests or identifiers skipped), 2 obsolete,
-9 amended, 4 in force. The 9 obsolete citations: RFC 4122 in 6 places (the Cypher reference's `uuid()`
-docs, `relate-core`'s UUID parser, the UUIDv7 generator in `relate-executor`, which RFC 4122 does not
-define and its replacement RFC 9562 does) and RFC 7235 in 3 (`relate-auth`'s scheme parsing, now RFC 9110
+`c3949f4` (2026-11-29): 151 RFC citations of 15 RFCs (82 more in tests or identifiers skipped): 2 obsolete RFCs (9 citations),
+9 amended RFCs, 4 in force. The 9 obsolete citations: RFC 4122 in 6 places (the Cypher reference's `uuid()`
+docs, `relate-core`'s UUID parser, the variant bits of the UUIDv7 generator in `relate-executor`; RFC 4122 defines those bits but
+not version 7, and RFC 9562 defines both) and RFC 7235 in 3 (`relate-auth`'s scheme parsing, now RFC 9110
 §11.1). The repository never mentions RFC 9562. `specrot fix` proposes all 9 edits; Relate takes outside
 fixes as issues, not PRs (its CONTRIBUTING.md), so the diff is prepared for an issue there.
 
@@ -83,9 +83,13 @@ prompt and the habit of calling a tool. Answers naming an obsolete RFC, out of 1
 | Claude Sonnet 5.5 | 6 (2, 2, 2) | 6 (1, 3, 2) | 3 (1, 1, 1) | **0** |
 
 The placebo removes most of Haiku's errors without any data: the instructions and a tool call do much of the work.
-It also fixes TLS 1.3 because the instructions name RFC 9846 as their example. What it does not fix is what only
-the graph knows: both models named RFC 8415 for DHCPv6 (replaced by RFC 9915 in 2026) in all 6 placebo answers, and
-Haiku named RFC 8941 for Structured Fields (replaced by RFC 9651) in 3 of 3. With specrot, 0 of 204.
+It also fixes TLS 1.3 because the instructions name RFC 9846 as their example. What it does not fix is what
+needs the RFC Editor's obsoletes record: both models named RFC 8415 for DHCPv6 (replaced by RFC 9915 in 2026) in all 6
+placebo answers, and Haiku named RFC 8941 for Structured Fields (replaced by RFC 9651) in 3 of 3; with specrot, 0 of 204.
+So the 9 placebo misses are 2 protocols, and both are one `OBSOLETES` hop, which the RFC index's "obsoleted by" field
+alone would also answer: this eval does not test multi-hop chains or section lineage (23 of its 25 replaced seeds are one
+hop from the answer). The specrot arm may call four tools (`check_rfcs`, `search_rfcs`, `read_cypher`, `get_schema`), the
+placebo one; tool traces are not recorded.
 
 ## Limits in detail
 

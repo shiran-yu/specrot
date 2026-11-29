@@ -44,7 +44,7 @@ from prose: an RFC is obsolete only when the RFC Editor recorded what obsoletes 
 | Does real code cite obsolete RFCs? | **1,603 of 8,034** RFC citations in 26 major codebases (20%), in 24 of the 26 (25 repositories: Go's `net` and `crypto` are counted apart) |
 | Are they worth fixing? | About half, by model labels (no human labels): two models labelling 100 of them agree on 49; they call 34 and 42 deliberate references, 8 and 5 scanner errors, and disagree on 22 |
 | Do maintainers fix them? | Yes, by hand: 17 merged PRs replaced 106 obsolete citations; `fix` proposes 50 of those edits, 47 with the maintainers' RFC (rules refined on these PRs, each change tested; it would also edit 49 lines they left: [details](scripts/maintainer_eval/RESULTS.md)) |
-| Do coding agents get it right? | Without tools Claude Haiku 5.5 names an obsolete RFC for 8 of 34 protocols and Sonnet 5.5 for 2 (the two replaced in 2026); with web search 1 and 2; with the specrot MCP server, 0. Rerun 3 times with a placebo tool (same instructions, no graph data): 0 of 204 answers with specrot against 9 with the placebo ([details](EVIDENCE.md)) |
+| Do coding agents get it right? | Without tools Claude Haiku 5.5 names an obsolete RFC for 8 of 34 protocols and Sonnet 5.5 for 2 (the two replaced in 2026); with web search 1 and 2; with the specrot MCP server, 0. Rerun 3 times with a placebo tool (same instructions, titles only): it misses DHCPv6 (both models) and Structured Fields (Haiku) in every run, specrot nothing; both are one-hop replacements ([details](EVIDENCE.md)) |
 | Does Relate's own code? | Yes: at commit `c3949f4` it cites RFC 4122 (replaced by RFC 9562 in 2024) in 6 places, among them the Cypher `uuid()` docs and the UUIDv7 generator, and RFC 7235 in 3 ([details](EVIDENCE.md)) |
 | Upstream | PRs open (not merged) at [nginx#2051](https://github.com/nginx/nginx/pull/2051) and [httpx#3874](https://github.com/encode/httpx/pull/3874) |
 
@@ -62,7 +62,7 @@ from prose: an RFC is obsolete only when the RFC Editor recorded what obsoletes 
 ## Why a graph, not a table
 
 The RFC index already lists each RFC's "obsoleted by", one hop. Used alone, that field would send **341** of the
-1,603 obsolete citations (**21%**, 31 RFCs) to a document that is itself obsolete: RFC 2616 to RFC 7230-7235
+1,603 obsolete citations (**21%**, 31 RFCs) to at least one document that is itself obsolete: RFC 2616 to RFC 7230-7235
 (replaced in 2022), RFC 822 to RFC 2822 (replaced by RFC 5322). The index has no sections at all; the 221 cited
 sections with a home in force come from `CONTINUES_AS` between headings. Measured by
 [`scripts/facts.py`](scripts/facts.py) (`one_hop` in [`facts.json`](facts.json)); a one-hop target that is an
@@ -94,7 +94,7 @@ RETURN [x IN nodes(p) | x.id + ' ' + x.title]    // RFC2616#14.20 Expect → RFC
 ```
 
 Adding a scanned project, a new RFC or an erratum adds nodes and edges; no query changes. The CLI, the MCP
-server and the browser explorer all run these Cypher queries against the same `store/rfc.rl`.
+server and the browser explorer all run these Cypher queries against the same graph (the browser loads an export of `store/rfc.rl`).
 
 ## How it uses Relate
 

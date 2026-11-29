@@ -313,6 +313,13 @@ def test_scan_reports_skipped_large_files(tmp_path):
     assert json.loads(p.stdout)["skipped_large_files"] == ["big.txt"]
 
 
+def test_scan_skips_lockfiles(tmp_path):
+    (tmp_path / "Cargo.lock").write_text('name = "pem-rfc7468"\n')
+    (tmp_path / "lib.rs").write_text("// see RFC 2616\n")
+    from specrot import scan
+    assert [c.path for c in scan.find_citations(tmp_path)] == ["lib.rs"]
+
+
 def test_fix_review_examples_from_cpython(conn, tmp_path):
     from specrot import fix
     lines = ["typ, dat = self.fetch(num, '(FLAGS INTERNALDATE RFC822)')",   # protocol string, single quotes
