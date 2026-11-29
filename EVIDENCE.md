@@ -72,6 +72,21 @@ RFC); [`check_key.py`](scripts/agent_eval/check_key.py) checks, against the RFC 
 records (`obsoleted_by`) outside the graph, that no RFC in any of the 34 keys is obsoleted and that each
 seed RFC not in its key is. It does not check that a key lists every part of a split. Prompt, questions, answers and script in [`scripts/agent_eval/`](scripts/agent_eval/).
 
+**Rerun, three times, with a placebo arm** (2026-11-29, [`repeats.json`](scripts/agent_eval/repeats.json), 816 answers, none
+failed). The placebo is an MCP server with specrot's instructions and the same `check_rfcs` tool, which returns only
+each RFC's number, title and date ([`placebo_mcp.py`](scripts/agent_eval/placebo_mcp.py)); it separates the graph from the
+prompt and the habit of calling a tool. Answers naming an obsolete RFC, out of 102 (34 questions × 3 runs):
+
+| | No tools | Web search | Placebo | specrot |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | 22 (10, 6, 6) | 1 (0, 0, 1) | 6 (2, 2, 2) | **0** |
+| Claude Sonnet 5.5 | 6 (2, 2, 2) | 6 (1, 3, 2) | 3 (1, 1, 1) | **0** |
+
+The placebo removes most of Haiku's errors without any data: the instructions and a tool call do much of the work.
+It also fixes TLS 1.3 because the instructions name RFC 9846 as their example. What it does not fix is what only
+the graph knows: both models named RFC 8415 for DHCPv6 (replaced by RFC 9915 in 2026) in all 6 placebo answers, and
+Haiku named RFC 8941 for Structured Fields (replaced by RFC 9651) in 3 of 3. With specrot, 0 of 204.
+
 ## Limits in detail
 
 - "Obsolete" is the RFC Editor's relation, not a judgement of the code. The edge `kind` (edition,
