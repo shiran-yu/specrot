@@ -37,8 +37,8 @@ CONDITIONS = ("alone", "web", "specrot", "placebo")  # no tools; WebSearch + Web
 
 
 def ask(model: str, topic: str, condition: str, mcp_config: Path, empty_config: Path, cwd: str,
-        placebo_config: Path | None = None) -> dict:
-    cmd = ["claude", "-p", PROMPT.format(topic=topic), "--model", model, "--output-format", "json",
+        placebo_config: Path | None = None, prompt: str | None = None) -> dict:
+    cmd = ["claude", "-p", prompt or PROMPT.format(topic=topic), "--model", model, "--output-format", "json",
            "--tools", "WebSearch,WebFetch" if condition == "web" else "",
            "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence"]
     if condition == "placebo":

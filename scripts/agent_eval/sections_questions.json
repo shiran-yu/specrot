@@ -1,0 +1,362 @@
+[
+ {
+  "rfc": "RFC7231",
+  "section": "4.3.2",
+  "title": "HEAD",
+  "key": [
+   "RFC9110#9.3.2"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC5987",
+  "section": "4.1",
+  "title": "When to Use the Extension",
+  "key": [
+   "RFC8187#4.1"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7232",
+  "section": "4.1",
+  "title": "304 Not Modified",
+  "key": [
+   "RFC9110#15.4.5"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7232",
+  "section": "2.3.2",
+  "title": "Comparison",
+  "key": [
+   "RFC9110#8.8.3.2"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC2616",
+  "section": "8.1.2.2",
+  "title": "Pipelining",
+  "key": [
+   "RFC9112#9.3.2"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7540",
+  "section": "6.8",
+  "title": "GOAWAY",
+  "key": [
+   "RFC9113#6.8"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC8446",
+  "section": "7.1",
+  "title": "Key Schedule",
+  "key": [
+   "RFC9846#7.1"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "6.3",
+  "title": "Persistence",
+  "key": [
+   "RFC9112#9.3"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC8446",
+  "section": "4.2.8.1",
+  "title": "Diffie-Hellman Parameters",
+  "key": [
+   "RFC9846#4.3.8.1"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.3.3",
+  "title": "202 Accepted",
+  "key": [
+   "RFC9110#15.3.3"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC8446",
+  "section": "4.2.7",
+  "title": "Supported Groups",
+  "key": [
+   "RFC9846#4.3.7"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "6.6",
+  "title": "Tear-down",
+  "key": [
+   "RFC9112#9.6"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7540",
+  "section": "6.5.3",
+  "title": "Settings Synchronization",
+  "key": [
+   "RFC9113#6.5.3"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.5.3",
+  "title": "403 Forbidden",
+  "key": [
+   "RFC9110#15.5.4"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.5.11",
+  "title": "413 Payload Too Large",
+  "key": [
+   "RFC9110#15.5.14"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.4.5",
+  "title": "305 Use Proxy",
+  "key": [
+   "RFC9110#15.4.6"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7232",
+  "section": "3.1",
+  "title": "If-Match",
+  "key": [
+   "RFC9110#13.1.1"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC8941",
+  "section": "4.2.6",
+  "title": "Parsing a Token",
+  "key": [
+   "RFC9651#4.2.6"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "3.1.2.1",
+  "title": "Content Codings",
+  "key": [
+   "RFC9110#8.4.1"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.6.4",
+  "title": "503 Service Unavailable",
+  "key": [
+   "RFC9110#15.6.4"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7540",
+  "section": "6.2",
+  "title": "HEADERS",
+  "key": [
+   "RFC9113#6.2"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.3.5",
+  "title": "204 No Content",
+  "key": [
+   "RFC9110#15.3.5"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7233",
+  "section": "4.4",
+  "title": "416 Range Not Satisfiable",
+  "key": [
+   "RFC9110#15.5.17"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "3.2.4",
+  "title": "Field Parsing",
+  "key": [
+   "RFC9112#5.1"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "5.3.3",
+  "title": "authority-form",
+  "key": [
+   "RFC9112#3.2.3"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "5.3",
+  "title": "Request Target",
+  "key": [
+   "RFC9112#3.2"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC2616",
+  "section": "10.2.5",
+  "title": "204 No Content",
+  "key": [
+   "RFC9110#15.3.5"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7540",
+  "section": "6.3",
+  "title": "PRIORITY",
+  "key": [
+   "RFC9113#6.3"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "3.1.2",
+  "title": "Status Line",
+  "key": [
+   "RFC9112#4"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7540",
+  "section": "6.6",
+  "title": "PUSH_PROMISE",
+  "key": [
+   "RFC9113#6.6"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7230",
+  "section": "3.3.1",
+  "title": "Transfer-Encoding",
+  "key": [
+   "RFC9112#6.1"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC8446",
+  "section": "4.6.3",
+  "title": "Key and Initialization Vector Update",
+  "key": [
+   "RFC9846#4.7.3"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC4366",
+  "section": "3.6",
+  "title": "Certificate Status Request",
+  "key": [
+   "RFC6066#8"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC8446",
+  "section": "B.2",
+  "title": "Alert Messages",
+  "key": [
+   "RFC9846#B.2"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.5.1",
+  "title": "400 Bad Request",
+  "key": [
+   "RFC9110#15.5.1"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "7.1.1.1",
+  "title": "Date/Time Formats",
+  "key": [
+   "RFC9110#5.6.7"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7234",
+  "section": "4.3.2",
+  "title": "Handling a Received Validation Request",
+  "key": [
+   "RFC9111#4.3.2"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC7231",
+  "section": "6.3.6",
+  "title": "205 Reset Content",
+  "key": [
+   "RFC9110#15.3.6"
+  ],
+  "moved": true
+ },
+ {
+  "rfc": "RFC7159",
+  "section": "6",
+  "title": "Numbers",
+  "key": [
+   "RFC8259#6"
+  ],
+  "moved": false
+ },
+ {
+  "rfc": "RFC4492",
+  "section": "5.1",
+  "title": "Client Hello Extensions",
+  "key": [
+   "RFC9846#4.2.2"
+  ],
+  "moved": true
+ }
+]

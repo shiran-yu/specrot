@@ -2,8 +2,11 @@
 
 check_rfcs returns only each RFC's id, title and date from the RFC index, so an answer that improves
 here comes from making a tool call or from the instructions, not from the OBSOLETES graph.
+With PLACEBO_ONEHOP=1 it also returns obsoleted_by, the RFC index's one-hop field (no chains, no sections).
 """
 from __future__ import annotations
+
+import os
 
 from mcp.server.mcpserver import MCPServer
 
@@ -24,7 +27,11 @@ def check_rfcs(rfcs: list[str]) -> list[dict]:
     for x in rfcs:
         try:
             v = graph.check(_conn, x)
-            out.append({"id": v.id, "title": v.title, "date": v.date})
+            item = {"id": v.id, "title": v.title, "date": v.date}
+            if os.environ.get("PLACEBO_ONEHOP"):
+                item["obsoleted_by"] = [r["id"] for r in _conn.execute(
+                    "MATCH (n:RFC)-[:OBSOLETES]->(:RFC {id: $id}) RETURN n.id AS id ORDER BY id", {"id": v.id})]
+            out.append(item)
         except graph.InputError as e:
             out.append({"input": x, "error": str(e)})
     return out
