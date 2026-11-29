@@ -114,6 +114,11 @@ server and the browser explorer all run these Cypher queries against the same `s
   uniqueness constraints and indexes, a BM25 `FULLTEXT INDEX` with the `SEARCH` clause, the
   `relate` CLI (`clone` to compact the store, `serve --mcp` / `--bolt` for exploration), and an MCP
   server of our own for agents.
+- **Relate transactions:** `save_scan` deletes the old copy of a project and writes its files and `CITES`
+  edges with `autocommit` off, then commits, or rolls back on any error, so a failed save never leaves half a project
+  ([`mcp_server.py`](specrot/mcp_server.py)).
+- **Relate in the browser:** the [explorer](https://shiran-yu.github.io/specrot/) runs the same graph in Relate's WASM
+  build (`relate-wasm` 1.3.0, vendored), and its Scan tab writes your pasted code into that graph before querying it.
 
 ```
 (:RFC)-[:OBSOLETES {kind}]->(:RFC)           (:RFC)-[:UPDATES]->(:RFC)        (:Series)-[:INCLUDES]->(:RFC)
