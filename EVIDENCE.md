@@ -45,6 +45,14 @@ RFC 9651 in the Priority parser comments, qualified after an automated Copilot r
 [encode/httpx#3874](https://github.com/encode/httpx/pull/3874) (RFC 7230/7231 → RFC 9110 sections). Both
 were generated with `specrot fix` and reviewed line by line before opening.
 
+**On Relate itself.** `specrot scan` on [relatedb/relate](https://github.com/relatedb/relate) at commit
+`c3949f4` (2026-11-29): 153 RFC citations of 15 RFCs (82 more in tests or identifiers skipped), 2 obsolete,
+9 amended, 4 in force. The 9 obsolete citations: RFC 4122 in 6 places (the Cypher reference's `uuid()`
+docs, `relate-core`'s UUID parser, the UUIDv7 generator in `relate-executor`, which RFC 4122 does not
+define and its replacement RFC 9562 does) and RFC 7235 in 3 (`relate-auth`'s scheme parsing, now RFC 9110
+§11.1). The repository never mentions RFC 9562. `specrot fix` proposes all 9 edits; Relate takes outside
+fixes as issues, not PRs (its CONTRIBUTING.md), so the diff is prepared for an issue there.
+
 **How big is the problem for coding agents?** We asked Claude Haiku 5.5 and Claude Sonnet 5.5 (via
 `claude -p`) "which RFC is the current specification for X? If several RFCs together form it, list
 them" for 34 protocols, under three conditions. **No tools:** Haiku included an obsolete RFC in its
