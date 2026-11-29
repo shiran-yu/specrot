@@ -57,6 +57,13 @@ and coding agents, whose training data predates recent replacements.
 
 ## Why a graph, not a table
 
+The RFC index already lists each RFC's "obsoleted by", one hop. Used alone, that field would send **341** of the
+1,603 obsolete citations (**21%**, 31 RFCs) to a document that is itself obsolete: RFC 2616 to RFC 7230-7235
+(replaced in 2022), RFC 822 to RFC 2822 (replaced by RFC 5322). The index has no sections at all; the 221 cited
+sections with a home in force come from `CONTINUES_AS` between headings. Measured by
+[`scripts/facts.py`](scripts/facts.py) (`one_hop` in [`facts.json`](facts.json)); a one-hop target that is an
+older protocol version still in use, such as TLS 1.2's RFC 8422, does not count as wrong.
+
 Every answer specrot gives is a walk of unknown length across several kinds of node, which a lookup table
 cannot hold and SQL needs a recursive CTE plus a join per hop for:
 

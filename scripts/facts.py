@@ -39,7 +39,13 @@ def main():
                                   sum(size(c.readerLines)) AS citations""") for rid in ("RFC9110", "RFC9846")}
     for rid in blast:  # all documents replaced, cited or not
         blast[rid]["replaced_all"] = one(f"MATCH (:RFC {{id: '{rid}'}})-[:OBSOLETES]->+(old:RFC) RETURN count(DISTINCT old) AS n")["n"]
-    facts = {"blast_radius": blast, "sections": sections, "nodes": labels, "relationships": rels, "showcase": show, "top_obsolete": top, "rfc8446_cited": tls,
+    # what the RFC index's one-hop "obsoleted by" alone gets wrong: a direct successor that is itself obsolete
+    # (an older protocol version still in use, such as RFC 8422 for TLS 1.2, is not counted as wrong)
+    one_hop = one("""MATCH (:File)-[c:CITES]->(r:RFC) WHERE r.obsolete AND NOT r.oldVersion AND size(c.readerLines) > 0
+        WITH r, sum(size(c.readerLines)) AS n
+        WITH r, n, EXISTS { (d:RFC)-[:OBSOLETES]->(r) WHERE d.obsolete AND NOT d.oldVersion } AS stale_next
+        RETURN sum(CASE WHEN stale_next THEN n ELSE 0 END) AS citations, sum(CASE WHEN stale_next THEN 1 ELSE 0 END) AS rfcs""")
+    facts = {"one_hop": one_hop, "blast_radius": blast, "sections": sections, "nodes": labels, "relationships": rels, "showcase": show, "top_obsolete": top, "rfc8446_cited": tls,
              "store_bytes": graph.DEFAULT_STORE.stat().st_size}
     OUT.write_text(json.dumps(facts, indent=2) + "\n")
     print(json.dumps(facts, indent=2))

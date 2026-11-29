@@ -19,6 +19,8 @@ def test_readme_matches_facts():
                    f"Of the {f['sections']['cited']}\n  distinct obsolete (RFC, section) pairs",
                    f"{f['sections']['mapped']} have a home", f"({f['sections']['exact']} by identical heading"]:
         assert needle in readme, needle
+    o = f["one_hop"]
+    assert f"**{o['citations']}** of the\n{f['showcase']['obsolete']:,} obsolete citations (**{round(100 * o['citations'] / f['showcase']['obsolete'])}%**, {o['rfcs']} RFCs)" in readme
     b = f["blast_radius"]["RFC9110"]
     assert f"**{b['citations']:,}** times in **{b['projects']}** of the 26" in readme and f"replaces {b['replaced_all']} documents" in readme and f"{b['replaced']} of them are\nstill cited" in readme
     b = f["blast_radius"]["RFC9846"]

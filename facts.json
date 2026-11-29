@@ -1,4 +1,8 @@
 {
+  "one_hop": {
+    "citations": 341,
+    "rfcs": 31
+  },
   "blast_radius": {
     "RFC9110": {
       "replaced": 13,
@@ -19,11 +23,11 @@
     "exact": 207
   },
   "nodes": {
-    "Section": 51653,
-    "RFC": 9869,
     "Erratum": 8215,
     "WorkingGroup": 532,
     "Area": 16,
+    "Section": 51653,
+    "RFC": 9869,
     "Project": 26,
     "File": 2442,
     "Series": 377
