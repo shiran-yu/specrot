@@ -34,6 +34,9 @@ starts pointing a reader, a reviewer or an AI coding agent at the wrong text.
 mail, OAuth/JWT), security reviewers checking that an implementation follows the current spec,
 and coding agents, whose training data predates recent replacements.
 
+Every verdict comes from the IETF's own records (the RFC Editor index and the Datatracker), never inferred
+from prose: an RFC is obsolete only when the RFC Editor recorded what obsoletes it, and specrot shows the chain.
+
 **Evidence in short** ([EVIDENCE.md](EVIDENCE.md) has the method, the caveats and the scripts):
 
 | Question | Answer |
