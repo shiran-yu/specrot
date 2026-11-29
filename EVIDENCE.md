@@ -86,28 +86,36 @@ The placebo removes most of Haiku's errors without any data: the instructions an
 It also fixes TLS 1.3 because the instructions name RFC 9846 as their example. What it does not fix is what
 needs the RFC Editor's obsoletes record: both models named RFC 8415 for DHCPv6 (replaced by RFC 9915 in 2026) in all 6
 placebo answers, and Haiku named RFC 8941 for Structured Fields (replaced by RFC 9651) in 3 of 3; with specrot, 0 of 204.
-So the 9 placebo misses are 2 protocols, and both are one `OBSOLETES` hop, which the RFC index's "obsoleted by" field
-alone would also answer: this eval does not test multi-hop chains or section lineage (23 of its 25 replaced seeds are one
+So the 9 placebo misses are 2 protocols, and in both the RFC the models named is one `OBSOLETES` hop from the
+answer (RFC 8415 → RFC 9915, RFC 8941 → RFC 9651; DHCPv6's seed, RFC 3315, is two), which the RFC index's "obsoleted
+by" field alone would also answer: this eval does not test multi-hop chains or section lineage (23 of its 25 replaced seeds are one
 hop from the answer). The specrot arm may call four tools (`check_rfcs`, `search_rfcs`, `read_cypher`, `get_schema`), the
 placebo one; tool traces are not recorded.
 
 **Sections: what the one-hop field cannot answer** (2026-11-29, [`sections.py`](scripts/agent_eval/sections.py),
 [`sections_results.json`](scripts/agent_eval/sections_results.json), 720 answers, none failed). The RFC index has no
 sections. 40 sections of obsolete RFCs that the 26 projects cite and that have a home in force, drawn by a seeded hash
-(29 renumbered, e.g. RFC 7232 §4.1 → RFC 9110 §15.4.5); the question gives the RFC, section and heading and asks for
+(28 renumbered, e.g. RFC 7232 §4.1 → RFC 9110 §15.4.5); the question gives the RFC, section and heading and asks for
 the current RFC and section. The placebo here returns each RFC's one-hop `obsoleted_by` from the index as well as its
-title. Correct answers, out of 120 (40 × 3 runs), and out of 87 for the renumbered sections:
+title. Correct answers, out of 120 (40 × 3 runs), and out of 84 for the renumbered sections:
 
 | | No tools | One-hop placebo | specrot |
 |---|---|---|---|
-| Claude Haiku 5.5 | 87 (63 of 87) | 104 (72 of 87) | **120** (87 of 87) |
-| Claude Sonnet 5.5 | 100 (71 of 87) | 108 (75 of 87) | **119** (86 of 87) |
+| Claude Haiku 5.5 | 90 (63 of 84) | 105 (72 of 84) | **120** (84 of 84) |
+| Claude Sonnet 5.5 | 103 (71 of 84) | 110 (75 of 84) | **120** (84 of 84) |
 
-The placebo finds the right RFC but keeps the old number where the new edition renumbered: for TLS 1.3, RFC 8446
-§4.2.8.1, §4.2.7 and §4.6.3 became RFC 9846 §4.3.8.1, §4.3.7 and §4.7.3, and both models with the placebo answered the
-old number in all 18 answers. Two notes on scoring: the first scoring regex missed appendix sections ("§B.2"), fixed and
-rescored before these numbers (`--rescore`); and one key is arguable: RFC 4492 §5.1's key is RFC 9846 §4.2.2 (TLS 1.3),
-while RFC 8422 §5.1, the TLS 1.2 edition, is still right for TLS 1.2 code; specrot's one miss is that answer.
+Most of the gap is TLS 1.3: RFC 9846 renumbered parts of RFC 8446 (§4.2.8.1, §4.2.7 and §4.6.3 became §4.3.8.1, §4.3.7
+and §4.7.3), and both models with the placebo answered the old number in all 18 of those answers. On the other 35
+questions specrot answered 210 of 210, the placebo 203, no tools 190.
+
+The answer key is specrot's own `CONTINUES_AS` data (every current home of the section, matched by heading), so this
+measures whether agents use the tool, not whether the data is right; 37 of the 40 keys are identical headings, and the
+other 3 are reworded headings ("413 Payload Too Large" → "413 Content Too Large", "Field Parsing" → "Field Line
+Parsing", "Client Hello Extensions" → "Client Hello"). Two corrections before these numbers: the first scoring regex
+missed appendix sections ("§B.2"), and the key for RFC 4492 §5.1 left out RFC 8422 §5.1, the TLS 1.2 edition with
+the same heading, because the section lookup skipped old-version editions (judge round 16; fixed in `section_now`, so
+`check` and the MCP server now list both). Both were rescored from the saved answers (`--rescore`), without new model
+calls.
 
 ## Limits in detail
 
@@ -131,8 +139,8 @@ while RFC 8422 §5.1, the TLS 1.2 edition, is still right for TLS 1.2 code; spec
   (`--all-kinds` includes them).
 - Sections are mapped by heading: a section continues as the section of the replacement with the
   same heading (a near-identical one is marked `~`/reworded and never rewritten by `fix`). Of the 287
-  distinct obsolete (RFC, section) pairs cited in the 26 projects, 221 have a home in a current RFC
-  (207 by identical heading; `facts.json` `sections`); a section whose content moved under a new heading
+  distinct obsolete (RFC, section) pairs cited in the 26 projects, 224 have a home in a current RFC (or, after a version change, in the old version's newest edition)
+  (211 by identical heading; `facts.json` `sections`); a section whose content moved under a new heading
   gets none, and about 1% of headings parsed from the plain text are noise (addresses, ASN.1 lines). The
   headings come from the RFC Editor's plain-text RFCs (`data/raw/txt`, fetched by `specrot build`).
 - `specrot fix` rewrites only unambiguous citations and prints a diff; it leaves code names

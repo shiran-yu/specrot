@@ -355,8 +355,9 @@
   "section": "5.1",
   "title": "Client Hello Extensions",
   "key": [
+   "RFC8422#5.1",
    "RFC9846#4.2.2"
   ],
-  "moved": true
+  "moved": false
  }
 ]

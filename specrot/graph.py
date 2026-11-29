@@ -81,7 +81,7 @@ RETURN r.id AS id, r.title AS title, r.date AS date, r.status AS status, r.obsol
 SECTION_NOW = """
 MATCH (s:Section {id: $id})
 MATCH p = (s)-[:CONTINUES_AS]->+(t:Section)
-MATCH (r:RFC {id: t.rfc}) WHERE NOT r.obsolete
+MATCH (r:RFC {id: t.rfc}) WHERE NOT r.obsolete OR r.oldVersion
 RETURN r.id AS rfc, t.number AS section, t.title AS title, s.title AS was,
        all(e IN relationships(p) WHERE e.exact) AS exact, size(relationships(p)) AS hops
 ORDER BY hops

@@ -72,7 +72,7 @@ const Q = {
   // where a section of an obsolete RFC lives now: CONTINUES_AS (matched headings) to a document in force
   section: `MATCH (s:Section {id: $id})
 MATCH p = (s)-[:CONTINUES_AS]->+(t:Section)
-MATCH (r:RFC {id: t.rfc}) WHERE NOT r.obsolete
+MATCH (r:RFC {id: t.rfc}) WHERE NOT r.obsolete OR r.oldVersion
 RETURN r.id AS rfc, t.number AS section, t.title AS title, s.title AS was,
        all(e IN relationships(p) WHERE e.exact) AS exact, size(relationships(p)) AS hops ORDER BY hops`,
   pasteClear: `OPTIONAL MATCH (x:Paste) OPTIONAL MATCH (x)-[:HAS_FILE]->(f:File) DETACH DELETE x, f`,
@@ -83,7 +83,7 @@ RETURN count(r) AS stored`,
   pasteWalk: PASTE_WALK,
   sections: `UNWIND $ids AS id MATCH (s:Section {id: id})
 MATCH p = (s)-[:CONTINUES_AS]->+(t:Section)
-MATCH (r:RFC {id: t.rfc}) WHERE NOT r.obsolete
+MATCH (r:RFC {id: t.rfc}) WHERE NOT r.obsolete OR r.oldVersion
 RETURN id, r.id AS rfc, t.number AS section, all(e IN relationships(p) WHERE e.exact) AS exact, size(relationships(p)) AS hops
 ORDER BY hops`,
   info: `MATCH (r:RFC {number: $n})

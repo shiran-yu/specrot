@@ -29,3 +29,14 @@ def test_sections_table_matches_results():
             cell = f"{n} ({sum(r['correct'] for r in moved)} of {len(moved)})"
             cells.append(f"**{n}** ({sum(r['correct'] for r in moved)} of {len(moved)})" if arm == "specrot" else cell)
         assert f"| {label} | {' | '.join(cells)} |" in evidence
+
+
+def test_readme_agent_row_matches_results():
+    readme = (ROOT / "README.md").read_text()
+    summary = json.loads((ROOT / "scripts/agent_eval/repeats.json").read_text())["summary"]
+    alone = {m: sum(summary[f"{m} alone run {n}"]["named_an_obsolete_rfc"] for n in (1, 2, 3)) for m in ("haiku", "sonnet")}
+    assert f"Claude Haiku 5.5 names an obsolete one {alone['haiku']} times in 102 answers and Sonnet 5.5 {alone['sonnet']} times" in readme
+    rows = json.loads((ROOT / "scripts/agent_eval/sections_results.json").read_text())["rows"]
+    right = {arm: sum(r["correct"] for r in rows if r["arm"] == arm) for arm in ("alone", "onehop", "specrot")}
+    assert (f"{right['specrot']} right with specrot, {right['onehop']} with a placebo" in readme
+            and f"{right['alone']} with no tools" in readme)

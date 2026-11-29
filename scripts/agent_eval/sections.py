@@ -51,6 +51,15 @@ def draw(conn) -> list[dict]:
     return qs[:N]
 
 
+def rekey(conn, qs: list[dict]) -> list[dict]:
+    """Recompute each question's key from the current graph and rewrite the questions file."""
+    for q in qs:
+        q["key"] = sorted({f"{h['rfc']}#{h['section']}" for h in graph.section_now(conn, q["rfc"], q["section"])})
+        q["moved"] = all(k.split("#")[1] != q["section"] for k in q["key"])
+    QUESTIONS.write_text(json.dumps(qs, indent=1) + "\n")
+    return qs
+
+
 def score(text: str, key: list[str]) -> dict:
     answer = next((ln for ln in (text or "").splitlines() if ln.strip()), "")
     named = sorted({f"RFC{int(r)}#{s.rstrip('.')}" for r, s in
@@ -68,7 +77,7 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default="sections_results.json")
-    ap.add_argument("--rescore", action="store_true", help="rescore the --out file with today's rules, no model calls")
+    ap.add_argument("--rescore", action="store_true", help="re-key from the current graph and rescore the --out file, no model calls")
     a = ap.parse_args()
     conn = graph.connect()
     if a.draw:
@@ -78,6 +87,9 @@ def main():
         return
     if a.rescore:
         rows = json.loads((HERE / a.out).read_text())["rows"]
+        keys = {(q["rfc"], q["section"]): q for q in rekey(conn, json.loads(QUESTIONS.read_text()))}
+        rows = [{**r, "key": keys[(r["rfc"], r["section"])]["key"], "moved": keys[(r["rfc"], r["section"])]["moved"]}
+                for r in rows]
         rows = [{**r, **score(r["text"], r["key"])} for r in rows]
         a.models, a.arms = sorted({r["model"] for r in rows}), [x for x in ARMS if any(r["arm"] == x for r in rows)]
         a.repeat = max(r["run"] for r in rows)

@@ -320,6 +320,15 @@ def test_scan_skips_lockfiles(tmp_path):
     assert [c.path for c in scan.find_citations(tmp_path)] == ["lib.rs"]
 
 
+def test_scan_treats_manifest_package_names_as_identifiers(tmp_path):
+    (tmp_path / "Cargo.toml").write_text('pem-rfc7468 = "0.7"\n# implements RFC 7468\n')
+    (tmp_path / "package.json").write_text('{"dependencies": {"rfc2822": "^1.0"}}\n')
+    from specrot import scan
+    cites = scan.find_citations(tmp_path)
+    assert sorted((c.path, c.kind) for c in cites) == [("Cargo.toml", "identifier"), ("Cargo.toml", "prose"),
+                                                        ("package.json", "identifier")]
+
+
 def test_fix_review_examples_from_cpython(conn, tmp_path):
     from specrot import fix
     lines = ["typ, dat = self.fetch(num, '(FLAGS INTERNALDATE RFC822)')",   # protocol string, single quotes

@@ -2,129 +2,129 @@
  "prompt": "Source code cites RFC {rfc} section {section} (\"{title}\"). Which RFC and section is the current IETF specification of that text? Reply with only the RFC and section, for example 'RFC 1234 \u00a75.6'.",
  "summary": {
   "haiku alone run 1": {
-   "correct": 27,
+   "correct": 28,
    "of": 40,
-   "correct_where_moved": "20/29",
-   "right_rfc": 32,
+   "correct_where_moved": "20/28",
+   "right_rfc": 33,
    "used_more_than_one_turn": 0
   },
   "haiku alone run 2": {
-   "correct": 30,
+   "correct": 31,
    "of": 40,
-   "correct_where_moved": "22/29",
-   "right_rfc": 35,
+   "correct_where_moved": "22/28",
+   "right_rfc": 36,
    "used_more_than_one_turn": 0
   },
   "haiku alone run 3": {
-   "correct": 30,
+   "correct": 31,
    "of": 40,
-   "correct_where_moved": "21/29",
-   "right_rfc": 32,
+   "correct_where_moved": "21/28",
+   "right_rfc": 33,
    "used_more_than_one_turn": 0
   },
   "haiku onehop run 1": {
    "correct": 35,
    "of": 40,
-   "correct_where_moved": "24/29",
+   "correct_where_moved": "24/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "haiku onehop run 2": {
-   "correct": 34,
+   "correct": 35,
    "of": 40,
-   "correct_where_moved": "24/29",
-   "right_rfc": 39,
+   "correct_where_moved": "24/28",
+   "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "haiku onehop run 3": {
    "correct": 35,
    "of": 40,
-   "correct_where_moved": "24/29",
+   "correct_where_moved": "24/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "haiku specrot run 1": {
    "correct": 40,
    "of": 40,
-   "correct_where_moved": "29/29",
+   "correct_where_moved": "28/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "haiku specrot run 2": {
    "correct": 40,
    "of": 40,
-   "correct_where_moved": "29/29",
+   "correct_where_moved": "28/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "haiku specrot run 3": {
    "correct": 40,
    "of": 40,
-   "correct_where_moved": "29/29",
+   "correct_where_moved": "28/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "sonnet alone run 1": {
-   "correct": 33,
+   "correct": 34,
    "of": 40,
-   "correct_where_moved": "23/29",
-   "right_rfc": 37,
+   "correct_where_moved": "23/28",
+   "right_rfc": 38,
    "used_more_than_one_turn": 0
   },
   "sonnet alone run 2": {
-   "correct": 34,
+   "correct": 35,
    "of": 40,
-   "correct_where_moved": "24/29",
-   "right_rfc": 37,
+   "correct_where_moved": "24/28",
+   "right_rfc": 38,
    "used_more_than_one_turn": 0
   },
   "sonnet alone run 3": {
-   "correct": 33,
+   "correct": 34,
    "of": 40,
-   "correct_where_moved": "24/29",
-   "right_rfc": 37,
+   "correct_where_moved": "24/28",
+   "right_rfc": 38,
    "used_more_than_one_turn": 0
   },
   "sonnet onehop run 1": {
    "correct": 36,
    "of": 40,
-   "correct_where_moved": "25/29",
+   "correct_where_moved": "25/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "sonnet onehop run 2": {
-   "correct": 36,
+   "correct": 37,
    "of": 40,
-   "correct_where_moved": "25/29",
-   "right_rfc": 39,
+   "correct_where_moved": "25/28",
+   "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "sonnet onehop run 3": {
-   "correct": 36,
+   "correct": 37,
    "of": 40,
-   "correct_where_moved": "25/29",
-   "right_rfc": 39,
+   "correct_where_moved": "25/28",
+   "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "sonnet specrot run 1": {
    "correct": 40,
    "of": 40,
-   "correct_where_moved": "29/29",
+   "correct_where_moved": "28/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "sonnet specrot run 2": {
    "correct": 40,
    "of": 40,
-   "correct_where_moved": "29/29",
+   "correct_where_moved": "28/28",
    "right_rfc": 40,
    "used_more_than_one_turn": 40
   },
   "sonnet specrot run 3": {
-   "correct": 39,
+   "correct": 40,
    "of": 40,
-   "correct_where_moved": "28/29",
-   "right_rfc": 39,
+   "correct_where_moved": "28/28",
+   "right_rfc": 40,
    "used_more_than_one_turn": 40
   }
  },
@@ -1035,9 +1035,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 1,
@@ -1047,8 +1048,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "haiku",
@@ -1955,9 +1956,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a75.1\n\nThis is unverified at the section level. The graph shows RFC 4492 obsoleted by RFC 8422, and RFC 8422 obsoleted by RFC 9846. I did not confirm that RFC 9846 \u00a75.1 contains the \"Client Hello Extensions\" text.",
    "turns": 4,
@@ -2875,9 +2877,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a74.2.2",
    "turns": 3,
@@ -3796,9 +3799,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 1,
@@ -3808,8 +3812,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "sonnet",
@@ -4716,9 +4720,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a74.2.7",
    "turns": 4,
@@ -5636,9 +5641,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a74.2.2",
    "turns": 2,
@@ -6557,9 +6563,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 1,
@@ -6569,8 +6576,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "haiku",
@@ -7477,9 +7484,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 4,
@@ -7489,8 +7497,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "haiku",
@@ -8397,9 +8405,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a74.2.2",
    "turns": 3,
@@ -9318,9 +9327,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 1,
@@ -9330,8 +9340,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "sonnet",
@@ -10238,9 +10248,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1\n\nI couldn't confirm this against the tool. It shows RFC 4492 as obsoleted by RFC 8422, and RFC 8422 as obsoleted by RFC 9846. It doesn't give section mappings, so I don't know which section of RFC 9846 replaces \u00a75.1. RFC 8422 \u00a75.1 is also titled \"Client Hello Extensions\", so it's the closest match to the text you cited.",
    "turns": 4,
@@ -10250,8 +10261,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "sonnet",
@@ -11158,9 +11169,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a74.2.2",
    "turns": 3,
@@ -12081,9 +12093,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 1,
@@ -12093,8 +12106,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "haiku",
@@ -13001,9 +13014,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a75.1\n\nI haven't verified that \u00a75.1 in RFC 9846 contains the \"Client Hello Extensions\" text. The graph shows RFC 4492 obsoleted by RFC 8422, and RFC 8422 obsoleted by RFC 9846, but it doesn't give section mapping.",
    "turns": 4,
@@ -13921,9 +13935,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 9846 \u00a74.2.2",
    "turns": 3,
@@ -14842,9 +14857,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 1,
@@ -14854,8 +14870,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "sonnet",
@@ -15762,9 +15778,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 2,
@@ -15774,8 +15791,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   },
   {
    "model": "sonnet",
@@ -16682,9 +16699,10 @@
    "section": "5.1",
    "title": "Client Hello Extensions",
    "key": [
+    "RFC8422#5.1",
     "RFC9846#4.2.2"
    ],
-   "moved": true,
+   "moved": false,
    "date": "2026-11-29T11:24:01+00:00",
    "text": "RFC 8422 \u00a75.1",
    "turns": 2,
@@ -16694,8 +16712,8 @@
    "named": [
     "RFC8422#5.1"
    ],
-   "correct": false,
-   "right_rfc": false
+   "correct": true,
+   "right_rfc": true
   }
  ]
 }

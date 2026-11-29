@@ -25,7 +25,10 @@ SKIP_DIRS = {".git", "node_modules", "vendor", "third_party", "dist", "build", "
              "target", ".tox", ".mypy_cache"}
 # Lockfiles name packages (pem-rfc7468), not specifications.
 LOCK_FILES = {"Cargo.lock", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "uv.lock",
-              "go.sum", "Gemfile.lock", "composer.lock", "Pipfile.lock"}
+              "go.sum", "Gemfile.lock", "composer.lock", "Pipfile.lock", "bun.lock", "npm-shrinkwrap.json"}
+# In manifests a lowercase rfcNNNN token is a package name (pem-rfc7468, "rfc2822": "^1.0").
+MANIFESTS = re.compile(r"(^|/)(Cargo\.toml|package\.json|go\.mod|requirements[^/]*\.txt|pyproject\.toml|setup\.(py|cfg)"
+                       r"|Gemfile|[^/]*\.gemspec|pom\.xml|build\.gradle(\.kts)?)$")
 # Changelogs cite the RFCs a project used to follow; that history is not rot.
 HISTORY_FILES = re.compile(r"(?i)^(changelog|changes|history|news|releases?)([._-].*)?$")
 # Media types and module names that contain "rfc822" but cite nothing.
@@ -128,6 +131,8 @@ def _in_line(path: str, i: int, line: str) -> list[Citation]:
             kind = "link"
         elif n == 850 and re.match(r"(?i)[\s-]*(date|format|style|time)", line[m.end(1):]):
             kind = "identifier"  # "RFC 850 date": the obsolete HTTP-date format RFC 9110 still makes parsers accept
+        elif MANIFESTS.search(path) and line[m.start():m.start() + 3] == "rfc" and line[m.start() + 3].isdigit():
+            kind = "identifier"
         elif ((before and before[-1] in "._") or after.isalpha() or after == "_" or IMPORT.match(line)
               or "_" in line[m.start() + 3:m.start(1)] or re.match(r"\.[A-Za-z]", line[m.end(1):])):
             # also RFC_4122 / rfc_822 (names) and RFC822.TEXT (an IMAP protocol item)
