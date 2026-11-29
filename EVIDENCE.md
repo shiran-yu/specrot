@@ -91,6 +91,24 @@ alone would also answer: this eval does not test multi-hop chains or section lin
 hop from the answer). The specrot arm may call four tools (`check_rfcs`, `search_rfcs`, `read_cypher`, `get_schema`), the
 placebo one; tool traces are not recorded.
 
+**Sections: what the one-hop field cannot answer** (2026-11-29, [`sections.py`](scripts/agent_eval/sections.py),
+[`sections_results.json`](scripts/agent_eval/sections_results.json), 720 answers, none failed). The RFC index has no
+sections. 40 sections of obsolete RFCs that the 26 projects cite and that have a home in force, drawn by a seeded hash
+(29 renumbered, e.g. RFC 7232 §4.1 → RFC 9110 §15.4.5); the question gives the RFC, section and heading and asks for
+the current RFC and section. The placebo here returns each RFC's one-hop `obsoleted_by` from the index as well as its
+title. Correct answers, out of 120 (40 × 3 runs), and out of 87 for the renumbered sections:
+
+| | No tools | One-hop placebo | specrot |
+|---|---|---|---|
+| Claude Haiku 5.5 | 87 (63 of 87) | 104 (72 of 87) | **120** (87 of 87) |
+| Claude Sonnet 5.5 | 100 (71 of 87) | 108 (75 of 87) | **119** (86 of 87) |
+
+The placebo finds the right RFC but keeps the old number where the new edition renumbered: for TLS 1.3, RFC 8446
+§4.2.8.1, §4.2.7 and §4.6.3 became RFC 9846 §4.3.8.1, §4.3.7 and §4.7.3, and both models with the placebo answered the
+old number in all 18 answers. Two notes on scoring: the first scoring regex missed appendix sections ("§B.2"), fixed and
+rescored before these numbers (`--rescore`); and one key is arguable: RFC 4492 §5.1's key is RFC 9846 §4.2.2 (TLS 1.3),
+while RFC 8422 §5.1, the TLS 1.2 edition, is still right for TLS 1.2 code; specrot's one miss is that answer.
+
 ## Limits in detail
 
 - "Obsolete" is the RFC Editor's relation, not a judgement of the code. The edge `kind` (edition,

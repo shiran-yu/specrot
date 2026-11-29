@@ -54,7 +54,7 @@ def draw(conn) -> list[dict]:
 def score(text: str, key: list[str]) -> dict:
     answer = next((ln for ln in (text or "").splitlines() if ln.strip()), "")
     named = sorted({f"RFC{int(r)}#{s.rstrip('.')}" for r, s in
-                    re.findall(r"(?i)rfc\s*-?\s*(\d{1,5})[^\d§]{0,12}?(?:§|section|sec\.?)\s*(\d+(?:\.\d+)*)", answer)})
+                    re.findall(r"(?i)rfc\s*-?\s*(\d{1,5})[^\d§]{0,12}?(?:§|section|sec\.?)\s*((?:[A-Z]|\d+)(?:\.\d+)*)", answer)})
     return {"named": named, "correct": bool(set(named) & set(key)),
             "right_rfc": bool({n.split("#")[0] for n in named} & {k.split("#")[0] for k in key})}
 
@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default="sections_results.json")
+    ap.add_argument("--rescore", action="store_true", help="rescore the --out file with today's rules, no model calls")
     a = ap.parse_args()
     conn = graph.connect()
     if a.draw:
@@ -75,6 +76,12 @@ def main():
         QUESTIONS.write_text(json.dumps(qs, indent=1) + "\n")
         print(len(qs), "questions,", sum(q["moved"] for q in qs), "with a new section number")
         return
+    if a.rescore:
+        rows = json.loads((HERE / a.out).read_text())["rows"]
+        rows = [{**r, **score(r["text"], r["key"])} for r in rows]
+        a.models, a.arms = sorted({r["model"] for r in rows}), [x for x in ARMS if any(r["arm"] == x for r in rows)]
+        a.repeat = max(r["run"] for r in rows)
+        return write(a, rows)
     qs = json.loads(QUESTIONS.read_text())[:a.limit]
     tmp = Path(tempfile.mkdtemp())
     mcp = tmp / "mcp.json"
@@ -97,6 +104,10 @@ def main():
         answers = list(ex.map(run, jobs))
     rows = [{"model": m, "arm": arm, "run": n, **q, "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              **ans, **score(ans["text"], q["key"])} for (m, q, arm, n), ans in zip(jobs, answers)]
+    write(a, rows)
+
+
+def write(a, rows):
     summary = {}
     for m in a.models:
         for arm in a.arms:
