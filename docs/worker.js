@@ -59,7 +59,9 @@ async function load() {
     timings.push(`${steps[i][0]} ${Math.round(performance.now() - t)}ms`);
   }
   console.log("[specrot] build " + timings.join(", "));
-  const count = () => run("MATCH (n) WITH count(n) AS n MATCH ()-[r]->() RETURN n, count(r) AS r").rows[0];
+  // the base graph only: sections (loaded on the first section lookup) and the visitor's scan are not counted
+  const count = () => run("MATCH (n) WHERE NOT n:Section AND NOT n:Paste AND NOT (n)<-[:HAS_FILE]-(:Paste) WITH count(n) AS n " +
+    "MATCH (a)-[r]->(b) WHERE NOT b:Section AND NOT a:Paste AND NOT (a)<-[:HAS_FILE]-(:Paste) RETURN n, count(r) AS r").rows[0];
   post({ type: "ready", ...count(), built: G.built, partial: true });
   for (const [, fn] of later) {
     await new Promise((r) => setTimeout(r, 0));  // let queued queries run between batches
