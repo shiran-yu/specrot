@@ -224,7 +224,12 @@ def cmd_fix(a, conn):
     if a.write:
         fix.apply(root, edits)
     else:
-        sys.stdout.write(fix.diff(root, edits))
+        text = fix.diff(root, edits)
+        if a.color or sys.stdout.isatty():  # removed lines red, added lines green, as git diff
+            colour = lambda ln: (f"\033[31m{ln}\033[0m" if ln.startswith("-") and not ln.startswith("---") else
+                                 f"\033[32m{ln}\033[0m" if ln.startswith("+") and not ln.startswith("+++") else ln)
+            text = "".join(colour(ln[:-1]) + "\n" if ln.endswith("\n") else colour(ln) for ln in text.splitlines(keepends=True))
+        sys.stdout.write(text)
     err = Console(stderr=True)
     err.print(f"[bold]{len(edits)}[/] citation(s) {'rewritten' if a.write else 'to rewrite (review the diff; --write applies it)'}"
               f", [bold]{len(skipped)}[/] obsolete citation(s) left for a person:")
@@ -278,6 +283,7 @@ def main(argv=None):
     s.add_argument("--write", action="store_true", help="apply the edits instead of printing the diff")
     s.add_argument("--include-history", action="store_true")
     s.add_argument("--limit", type=int, default=20, help="skipped citations to list")
+    s.add_argument("--color", action="store_true", help="colour the diff even when piped (on by default in a terminal)")
     s.set_defaults(fn=cmd_fix)
 
     s = sub.add_parser("read", help="normative reading list (what you must read to implement an RFC)")

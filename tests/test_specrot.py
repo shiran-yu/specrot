@@ -241,6 +241,14 @@ def test_fix_rewrites_only_unambiguous_citations(conn, tmp_path):
     assert [(c.rfc, why) for c, why in skipped] == [("RFC2616", "no single replacement")]
 
 
+def test_fix_diff_is_plain_when_piped_and_coloured_with_color(tmp_path):
+    (tmp_path / "a.c").write_text("// RFC 7231, section 6.5.1\n")
+    run = lambda *a: subprocess.run([sys.executable, "-m", "specrot.cli", "fix", str(tmp_path), *a],
+                                    cwd=ROOT, capture_output=True, text=True).stdout
+    assert "\033[" not in run() and "+// RFC 9110, section 15.5.1" in run()
+    assert "\033[31m-// RFC 7231, section 6.5.1\033[0m" in run("--color") and "\033[32m+// RFC 9110" in run("--color")
+
+
 def test_fix_targets_the_right_citation_on_a_line(conn, tmp_path):
     from specrot import fix
     (tmp_path / "a.md").write_text('as per [RFC 7230](https://tools.ietf.org/html/rfc7230#section-3.2.2)\n"rfc2109": 1\n')
