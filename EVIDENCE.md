@@ -42,7 +42,8 @@ the comparison, which RESULTS.md lists.
 
 **Upstream PRs from specrot (open):** [nginx/nginx#2051](https://github.com/nginx/nginx/pull/2051) (RFC 8941 →
 RFC 9651 in the Priority parser comments, qualified after an automated Copilot review on the PR: the parser keeps RFC 8941's types) and
-[encode/httpx#3874](https://github.com/encode/httpx/pull/3874) (RFC 7230/7231 → RFC 9110 sections). Both
+[encode/httpx#3874](https://github.com/encode/httpx/pull/3874) (RFC 7230/7231 → RFC 9110 sections), and
+[hyperium/hyper#4290](https://github.com/hyperium/hyper/pull/4290) (RFC 7230/7231/7540/2616 → RFC 9110/9112/9113 sections). All three
 were generated with `specrot fix` and reviewed line by line before opening.
 
 **On Relate itself.** `specrot scan` on [relatedb/relate](https://github.com/relatedb/relate) at commit
@@ -51,7 +52,7 @@ were generated with `specrot fix` and reviewed line by line before opening.
 docs, `relate-core`'s UUID parser, the variant bits of the UUIDv7 generator in `relate-executor`; RFC 4122 defines those bits but
 not version 7, and RFC 9562 defines both) and RFC 7235 in 3 (`relate-auth`'s scheme parsing, now RFC 9110
 §11.1). The repository never mentions RFC 9562. `specrot fix` proposes all 9 edits; Relate takes outside
-fixes as issues, not PRs (its CONTRIBUTING.md), so the diff is prepared for an issue there.
+fixes as issues, not PRs (its CONTRIBUTING.md), so the diff went in as issue [relatedb/relate#994](https://github.com/relatedb/relate/issues/994) (open).
 
 **How big is the problem for coding agents?** We asked Claude Haiku 5.5 and Claude Sonnet 5.5 (via
 `claude -p`) "which RFC is the current specification for X? If several RFCs together form it, list
