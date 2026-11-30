@@ -1,5 +1,7 @@
 # specrot
 
+[![ci](https://github.com/shiran-yu/specrot/actions/workflows/ci.yml/badge.svg)](https://github.com/shiran-yu/specrot/actions/workflows/ci.yml)
+
 Find the obsolete RFCs your code still cites. specrot puts every IETF RFC and how they relate into one
 Relate graph file, so a developer, a CI job or a coding agent can ask "is this still the spec, and
 if not, what replaced it?"
@@ -8,7 +10,8 @@ if not, what replaced it?"
 [paste your own code](https://shiran-yu.github.io/specrot/#scan) and it is written into the graph and walked) ·
 `git clone https://github.com/shiran-yu/specrot && cd specrot && uv run specrot check 2616` (the graph ships
 in the repo) · **Evidence:** 1,603 of 8,034 RFC citations in 26 major codebases point at obsolete RFCs
-([below](#use-case), method in [EVIDENCE.md](EVIDENCE.md)).
+([below](#use-case), method in [EVIDENCE.md](EVIDENCE.md)); Relate's own source cites RFC 4122, replaced by
+RFC 9562 in 2024, in 6 places, among them the Cypher `uuid()` docs ([relate#994](https://github.com/relatedb/relate/issues/994)).
 
 ```console
 $ uv run specrot check 8446
@@ -142,6 +145,14 @@ uv run specrot check 2616 8446 6749     # first run installs dependencies (~10 s
 ```
 
 Without uv: `python -m venv .venv && . .venv/bin/activate && pip install -e . && specrot check 2616`.
+
+**Judge check, one minute.** Each line should print what follows the `#`:
+
+```bash
+uv run specrot check 2616                  # ✗ OBSOLETE, chains to RFC9110, RFC9111 and RFC9112
+uv run specrot check "RFC 7231 §6.5.1"     # └── RFC9110 §15.5.1  400 Bad Request
+uv run pytest -q                           # 68 passed (~30 s; test_facts.py pins this README's numbers to facts.json)
+```
 
 **No install at all:** open the [in-browser explorer](https://shiran-yu.github.io/specrot/) (or
 `python3 -m http.server -d docs 8000` in a clone, which works offline: Relate WASM and cytoscape are vendored in
