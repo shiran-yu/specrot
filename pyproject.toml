@@ -24,5 +24,9 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["specrot"]
 
+# the graph ships inside the wheel, so `uvx --from git+...` and pre-commit work without a clone
+[tool.hatch.build.targets.wheel.force-include]
+"store/rfc.rl" = "specrot/store/rfc.rl"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

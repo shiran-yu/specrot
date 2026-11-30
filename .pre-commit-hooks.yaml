@@ -1,0 +1,7 @@
+# pre-commit hook: fail a commit that adds a citation of an obsoleted RFC (.specrot-ignore and --baseline apply)
+- id: specrot
+  name: specrot (obsolete RFC citations)
+  entry: specrot scan . --fail-on obsolete
+  language: python
+  pass_filenames: false
+  types: [text]

@@ -199,6 +199,19 @@ jobs:
       - uses: shiran-yu/specrot@main      # writes a report to the job summary, fails on obsolete citations
 ```
 
+Or before each commit, with [pre-commit](https://pre-commit.com) (the graph ships inside the package):
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/shiran-yu/specrot
+    rev: main
+    hooks:
+      - id: specrot                     # fails the commit on citations of obsoleted RFCs
+```
+
+Without a clone or a config file: `uvx --from git+https://github.com/shiran-yu/specrot specrot scan .`
+
 Citations that deliberately describe legacy behaviour go in a `.specrot-ignore` at the scanned root:
 
 ```

@@ -8,7 +8,9 @@ from pathlib import Path
 
 import relate
 
-DEFAULT_STORE = Path(os.environ.get("SPECROT_STORE", Path(__file__).resolve().parent.parent / "store" / "rfc.rl"))
+# the clone's store/rfc.rl; an installed wheel (uvx, pre-commit) carries its own copy in specrot/store/
+_REPO_STORE = Path(__file__).resolve().parent.parent / "store" / "rfc.rl"
+DEFAULT_STORE = Path(os.environ.get("SPECROT_STORE") or (_REPO_STORE if _REPO_STORE.exists() else Path(__file__).resolve().parent / "store" / "rfc.rl"))
 # An update whose title says this is a deprecation, not a mere extension.
 DEPRECATING = re.compile(r"deprecat|prohibit|obsolet|historic|retir|removing|sunset", re.I)
 MAX_DEPTH = 3  # traversal depth cap for read/impact: depth 3 already reaches thousands of documents
