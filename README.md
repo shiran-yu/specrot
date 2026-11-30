@@ -225,6 +225,10 @@ about that code, such as which of its files cite a document RFC 9110 replaced, a
 claude mcp add specrot -- uv run --directory "$PWD" specrot mcp
 ```
 
+To watch one eval question live (the demo video's beat at 1:28), with the eval's exact prompt and only the
+specrot tools: `scripts/agent_eval/ask_agent.sh --section 8446 4.2.8.1 'Diffie-Hellman Parameters'` (or a
+protocol name, such as `"TLS 1.3"`). It prints the tool calls and the answer.
+
 Skill: copy [`skills/specrot`](skills/specrot/SKILL.md) into `.claude/skills/` (or your agent's
 skills folder). It tells the agent to check an RFC before citing or implementing it.
 
