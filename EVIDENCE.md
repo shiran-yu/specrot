@@ -40,11 +40,15 @@ proposals with a section, 16 match the maintainers' section (RFC 7232 §3.1 → 
 on this project chose these edits; two `fix` rules and Sphinx `:rfc:` support were added while building
 the comparison, which RESULTS.md lists.
 
+**Merged upstream:** [hyperium/hyper#4290](https://github.com/hyperium/hyper/pull/4290), comment-only, was approved
+and merged by a hyper maintainer on 2026-11-30 (merge commit `cb3981c`). Its 11 edited lines (4 files: RFC 7230/7231/7540/2616 →
+RFC 9110/9112/9113 sections) are exactly what `specrot fix` prints at the PR's base commit `5524776`, checked by diffing the two.
+One PR, so it shows that a maintainer accepted a specrot fix as written, not a merge rate.
+
 **Upstream PRs from specrot (open):** [nginx/nginx#2051](https://github.com/nginx/nginx/pull/2051) (RFC 8941 →
 RFC 9651 in the Priority parser comments, qualified after an automated Copilot review on the PR: the parser keeps RFC 8941's types) and
-[encode/httpx#3874](https://github.com/encode/httpx/pull/3874) (RFC 7230/7231 → RFC 9110 sections), and
-[hyperium/hyper#4290](https://github.com/hyperium/hyper/pull/4290) (RFC 7230/7231/7540/2616 → RFC 9110/9112/9113 sections). All three
-were generated with `specrot fix` and reviewed line by line before opening.
+[encode/httpx#3874](https://github.com/encode/httpx/pull/3874) (RFC 7230/7231 → RFC 9110 sections). Like the hyper
+PR, both were generated with `specrot fix` and reviewed line by line before opening.
 
 **On Relate itself.** `specrot scan` on [relatedb/relate](https://github.com/relatedb/relate) at commit
 `c3949f4` (2026-11-29): 151 RFC citations of 15 RFCs (82 more in tests or identifiers skipped): 2 obsolete RFCs (9 citations),
