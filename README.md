@@ -6,6 +6,8 @@ Find the obsolete RFCs your code still cites. specrot puts every IETF RFC and ho
 Relate graph file, so a developer, a CI job or a coding agent can ask "is this still the spec, and
 if not, what replaced it?"
 
+**Demo video (1:46):** https://youtu.be/6YXWmBQ5X_4
+
 **Try it:** [live explorer](https://shiran-yu.github.io/specrot/) (Relate WASM in the browser, no install;
 [paste your own code](https://shiran-yu.github.io/specrot/#scan) and it is written into the graph and walked) ·
 `git clone https://github.com/shiran-yu/specrot && cd specrot && uv run specrot check 2616` (the graph ships
