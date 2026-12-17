@@ -2,6 +2,9 @@
 
 [![ci](https://github.com/shiran-yu/specrot/actions/workflows/ci.yml/badge.svg)](https://github.com/shiran-yu/specrot/actions/workflows/ci.yml)
 
+**Award:** Honorable Mention, [Relate by Neo4j Hackathon](https://relate.devpost.com/) (December 2026; 700+ projects
+entered). Devpost entry: [devpost.com/software/specrot](https://devpost.com/software/specrot).
+
 Find the obsolete RFCs your code still cites. specrot puts every IETF RFC and how they relate into one
 Relate graph file, so a developer, a CI job or a coding agent can ask "is this still the spec, and
 if not, what replaced it?"
